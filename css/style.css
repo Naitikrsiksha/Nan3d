@@ -1,0 +1,46 @@
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html, body { height: 100%; overflow: hidden; background: #0b0d17; color: #eef0ff; font-family: system-ui, sans-serif; font-size: 14px; }
+body.ar, html.ar { background: transparent; }
+body.scanning #app { visibility: hidden; }
+#app { display: flex; flex-direction: column; height: 100dvh; max-width: 900px; margin: 0 auto; }
+header { display: flex; align-items: center; gap: 8px; padding: 8px 12px; padding-top: max(8px, env(safe-area-inset-top)); }
+.logo { font-size: 22px; font-weight: 800; margin-right: auto; letter-spacing: .5px; }
+.logo b { background: linear-gradient(90deg, #6ee7ff, #9b7bff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+button { font: inherit; color: inherit; background: #1b1f33; border: 1px solid #2b3050; border-radius: 12px; padding: 9px 13px; white-space: nowrap; }
+button:active { transform: scale(.96); }
+button:disabled { opacity: .35; }
+button.primary { background: linear-gradient(135deg, #2f9fff, #7b5cff); border-color: transparent; font-weight: 600; }
+button.on { border-color: #6ee7ff; background: #17344a; }
+#stage { flex: 1; position: relative; min-height: 0; }
+#view { width: 100%; height: 100%; display: block; touch-action: none; }
+#info { position: absolute; left: 10px; top: 6px; font-size: 12px; color: #9aa3cc; pointer-events: none; }
+#empty { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; padding: 20px; pointer-events: none; }
+#empty h1 { font-size: 21px; }
+#empty p, .note { color: #9aa3cc; font-size: 12.5px; }
+#toast { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); background: #262b47; border-radius: 20px; padding: 8px 16px; width: max-content; max-width: 92%; text-align: center; opacity: 0; transition: opacity .25s; pointer-events: none; }
+#toast.show { opacity: 1; }
+#panel { background: #121527; border-top: 1px solid #252a45; padding: 10px; display: flex; flex-direction: column; gap: 8px; height: 200px; overflow-y: auto; }
+#panel > * { flex: none; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.row button { flex: none; }
+.slider { display: grid; grid-template-columns: 128px 1fr 52px; align-items: center; gap: 8px; font-size: 12.5px; }
+.slider input { width: 100%; accent-color: #6ee7ff; }
+.slider output { text-align: right; color: #9aa3cc; }
+input[type=color] { width: 44px; height: 38px; border: 0; background: none; flex: none; }
+.list { display: flex; flex-direction: column; gap: 6px; }
+.item { display: flex; gap: 6px; border: 1px solid transparent; border-radius: 14px; padding: 2px; }
+.item.on { border-color: #6ee7ff; }
+.item .name { flex: 1; text-align: left; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+nav { display: grid; grid-template-columns: repeat(7, 1fr); background: #121527; padding: 4px 2px max(6px, env(safe-area-inset-bottom)); }
+nav button { background: none; border-color: transparent; padding: 6px 0; font-size: 11px; display: flex; flex-direction: column; align-items: center; gap: 2px; color: #9aa3cc; }
+nav button i { font-style: normal; font-size: 18px; }
+nav button.on { color: #6ee7ff; background: #17344a; }
+#ar { position: fixed; inset: 0; z-index: 5; display: flex; flex-direction: column; justify-content: space-between; padding: max(16px, env(safe-area-inset-top)) 12px max(20px, env(safe-area-inset-bottom)); }
+.ar-top { align-self: center; text-align: center; background: #0b0d17cc; border-radius: 16px; padding: 10px 16px; }
+#arCount { font-size: 12px; color: #6ee7ff; }
+.ar-target { align-self: center; width: 54px; height: 54px; border: 2px solid #6ee7ff; border-radius: 50%; box-shadow: 0 0 18px #6ee7ff99; }
+.ar-bottom { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+#busy { position: fixed; inset: 0; z-index: 10; background: #0b0d17dd; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+.spinner { width: 42px; height: 42px; border: 4px solid #2b3050; border-top-color: #6ee7ff; border-radius: 50%; animation: spin .9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
